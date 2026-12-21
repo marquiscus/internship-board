@@ -1,0 +1,35 @@
+<%-- Ventana de confirmación común (mockups P7 y P10).
+     Cualquier formulario con class="confirmar" la abre antes de enviarse. El texto se toma de
+     sus atributos data-pregunta, data-texto y data-boton; con data-peligro el botón de aceptar
+     sale en rojo (acciones destructivas). Se incluye una sola vez, en el pie de todas las páginas.
+     Sin JavaScript (o en un navegador sin <dialog>) el formulario se envía directamente. --%>
+<dialog id="dialogo-confirmar" class="dialogo" aria-labelledby="dialogo-pregunta" aria-describedby="dialogo-texto">
+  <h2 id="dialogo-pregunta"></h2>
+  <p id="dialogo-texto"></p>
+  <div class="dialogo-botones">
+    <button type="button" class="boton boton-suave" id="dialogo-cancelar">Volver</button>
+    <button type="button" class="boton boton-peligro" id="dialogo-aceptar"></button>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var dialogo = document.getElementById('dialogo-confirmar');
+    if (!dialogo.showModal) { return; }
+    var pendiente = null;
+    document.querySelectorAll('form.confirmar').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        pendiente = f;
+        document.getElementById('dialogo-pregunta').textContent = f.dataset.pregunta;
+        document.getElementById('dialogo-texto').textContent = f.dataset.texto;
+        var aceptar = document.getElementById('dialogo-aceptar');
+        aceptar.textContent = f.dataset.boton;
+        aceptar.className = 'peligro' in f.dataset ? 'boton boton-peligro' : 'boton';
+        dialogo.showModal();
+        document.getElementById('dialogo-cancelar').focus();   // por defecto, la opción segura
+      });
+    });
+    document.getElementById('dialogo-cancelar').onclick = function () { dialogo.close(); };
+    document.getElementById('dialogo-aceptar').onclick = function () { dialogo.close(); pendiente.submit(); };
+  })();
+</script>

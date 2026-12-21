@@ -1,0 +1,68 @@
+<%-- Cabecera común: se incluye al principio de cada página.
+     Antes de incluirla, la página define "titulo" (título de la pestaña) y
+     "seccion" (enlace del menú que se marca como activo). --%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${titulo}"/> · Bolsa EINA</title>
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="${pageContext.request.contextPath}/ofertas">Bolsa EINA</a>
+  <nav aria-label="Menú principal">
+    <c:choose>
+      <c:when test="${sessionScope.usuario.rol == 'empresa'}">
+        <a href="${pageContext.request.contextPath}/empresa/ofertas"
+           <c:if test="${seccion == 'misOfertas'}">aria-current="page"</c:if>>Mis ofertas</a>
+        <a href="${pageContext.request.contextPath}/empresa/nueva-oferta"
+           <c:if test="${seccion == 'nuevaOferta'}">aria-current="page"</c:if>>Publicar oferta</a>
+      </c:when>
+      <c:when test="${sessionScope.usuario.rol == 'administrador'}">
+        <a href="${pageContext.request.contextPath}/admin/estadisticas"
+           <c:if test="${seccion == 'estadisticas'}">aria-current="page"</c:if>>Estadísticas</a>
+        <a href="${pageContext.request.contextPath}/admin/validaciones"
+           <c:if test="${seccion == 'validaciones'}">aria-current="page"</c:if>>Validaciones</a>
+      </c:when>
+      <c:otherwise>
+        <a href="${pageContext.request.contextPath}/ofertas"
+           <c:if test="${seccion == 'ofertas'}">aria-current="page"</c:if>>Ofertas</a>
+      </c:otherwise>
+    </c:choose>
+    <c:if test="${sessionScope.usuario.rol == 'estudiante'}">
+      <a href="${pageContext.request.contextPath}/estudiante/inscripciones"
+         <c:if test="${seccion == 'inscripciones'}">aria-current="page"</c:if>>Mis inscripciones</a>
+    </c:if>
+    <c:choose>
+      <c:when test="${not empty sessionScope.usuario}">
+        <a class="usuario" href="${pageContext.request.contextPath}/perfil" title="Mi perfil"
+           <c:if test="${seccion == 'perfil'}">aria-current="page"</c:if>><c:out value="${sessionScope.usuario.nombre}"/><span class="solo-lector"> (mi perfil)</span></a>
+        <form method="post" action="${pageContext.request.contextPath}/logout" class="en-linea confirmar"
+              data-pregunta="¿Cerrar sesión?" data-boton="Cerrar sesión"
+              data-texto="Tendrás que volver a introducir tu correo y contraseña para entrar.">
+          <input type="hidden" name="csrf" value="${sessionScope.csrf}">
+          <button type="submit" class="enlace-boton">Cerrar sesión</button>
+        </form>
+      </c:when>
+      <c:otherwise>
+        <a href="${pageContext.request.contextPath}/login">Iniciar sesión</a>
+        <a href="${pageContext.request.contextPath}/registro">Registrarse</a>
+      </c:otherwise>
+    </c:choose>
+  </nav>
+</header>
+<main id="contenido">
+<%-- Mensajes que deja un Servlet en la sesión antes de redirigir: se muestran una vez y se borran --%>
+<c:if test="${not empty sessionScope.aviso}">
+  <p class="aviso aviso-ok" role="status">&#10004; <c:out value="${sessionScope.aviso}"/></p>
+  <c:remove var="aviso" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.avisoError}">
+  <p class="aviso aviso-error" role="alert"><c:out value="${sessionScope.avisoError}"/></p>
+  <c:remove var="avisoError" scope="session"/>
+</c:if>

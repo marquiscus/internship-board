@@ -1,0 +1,5 @@
+<%-- Etiqueta con el porcentaje de compatibilidad. Antes de incluirlo, poner en "enc" un CompatibilidadVO
+     y en "textoEncaje" el texto que precede al número ("Encajas un", "Encaja un"). --%>
+<c:if test="${not empty enc}">
+  <span class="encaje ${enc.porcentaje >= 70 ? 'encaje-alto' : (enc.porcentaje >= 40 ? 'encaje-medio' : 'encaje-bajo')}">${textoEncaje} ${enc.porcentaje} %</span>
+</c:if>

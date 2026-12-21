@@ -1,0 +1,18 @@
+<%-- Diseño a dos columnas de las pantallas de acceso (login y registro):
+     panel morado a la izquierda y formulario a la derecha. La página define "titulo". --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${titulo}"/> · Bolsa EINA</title>
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilo.css">
+</head>
+<body class="acceso">
+<div class="acceso-portada">
+  <a class="marca" href="${pageContext.request.contextPath}/ofertas">Bolsa EINA</a>
+  <p class="lema">Prácticas y empleo para estudiantes de la EINA</p>
+  <p>Encuentra tu primera oportunidad profesional.</p>
+</div>
+<main id="contenido" class="acceso-formulario">

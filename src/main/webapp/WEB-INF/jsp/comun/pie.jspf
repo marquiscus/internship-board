@@ -1,0 +1,14 @@
+<%-- Pie común: cierra lo que abre cabecera.jspf --%>
+</main>
+<%@ include file="/WEB-INF/jsp/comun/dialogo-confirmar.jspf" %>
+<script>
+  // Si el formulario vuelve con errores, se lleva el foco (y la vista) al primer campo marcado,
+  // para que no haya que buscarlo bajando la página (sobre todo en el móvil)
+  (function () {
+    var campo = document.querySelector('[aria-invalid="true"]');
+    if (campo) { campo.focus(); }
+  })();
+</script>
+<footer class="pie">Bolsa de prácticas y empleo · EINA, Universidad de Zaragoza</footer>
+</body>
+</html>
